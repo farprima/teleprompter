@@ -222,7 +222,6 @@ function togglePlay(): void {
 function runCountdown(seconds: number): void {
   countdownEl.hidden = false;
   countdownNumber.textContent = String(seconds);
-  renderHud();
   countdownTimer = window.setInterval(() => {
     seconds -= 1;
     if (seconds > 0) {
@@ -236,6 +235,7 @@ function runCountdown(seconds: number): void {
     renderHud();
     scheduleIdle();
   }, 1000);
+  renderHud();
 }
 
 function cancelCountdown(): void {
@@ -298,7 +298,7 @@ async function toggleFullscreen(): Promise<void> {
     else await document.documentElement.requestFullscreen();
   } catch {
     // The browser can refuse (for example outside a user gesture): say so instead of failing silently.
-    fullscreenButton.textContent = isMac ? "Try \u2303\u2318F" : "Try F11";
+    fullscreenButton.textContent = isMac ? "Press \u2303\u2318F" : "Press F11";
     window.setTimeout(renderFullscreenButton, 2500);
   }
 }

@@ -344,8 +344,22 @@ textarea:focus {
   cursor: pointer;
 }
 
+#play {
+  min-width: 72px;
+}
+
 #fullscreen {
   min-width: 128px;
+}
+
+.hud-button:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hud-button:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .hud-button:hover {
